@@ -314,3 +314,16 @@ body {
     margin-left: 5px;
   }
 }
+
+
+/* MATCHA uses a simple item + price layout. */
+.matcha-section .price-header,
+.matcha-section .menu-item {
+  grid-template-columns: minmax(0, 1fr) 80px;
+}
+
+.matcha-section .price-header span:first-child,
+.matcha-section .menu-item span:first-child {
+  text-align: center;
+  padding-left: 0;
+}
