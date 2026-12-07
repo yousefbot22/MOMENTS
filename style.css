@@ -1,4 +1,5 @@
-/* MOMENTS CAFE — Mint Breeze Menu with logo watermark inside every pricing container */
+
+/* MOMENTS CAFE — Mint Breeze Menu */
 
 * {
   margin: 0;
@@ -38,12 +39,12 @@ body {
   margin: 0 auto;
 }
 
-/* The reference menu starts directly with the sections */
+/* Header */
 .title {
   display: none;
 }
 
-/* Each menu page has two independent columns */
+/* Menu pages */
 .menu-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -73,9 +74,7 @@ body {
   -webkit-backdrop-filter: none;
 }
 
-/* =========================================================
-   الـ Container الخاص بالأسعار
-   ========================================================= */
+/* Pricing containers */
 .section {
   position: relative;
   min-width: 0;
@@ -86,10 +85,10 @@ body {
   border: 1px solid #C5E2D6;
   border-radius: 0;
   box-shadow: 0 3px 10px rgba(41, 72, 62, .12);
-  isolation: isolate; 
+  isolation: isolate;
 }
 
-/* طبقة اللوجو */
+/* Logo watermark */
 .section::before {
   content: "";
   position: absolute;
@@ -98,7 +97,7 @@ body {
   transform: translate(-50%, -50%);
   width: 65%;
   height: 65%;
-  background-image: url('moments-logo-watermark.png'); 
+  background-image: url('moments-logo-watermark.png');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
@@ -107,7 +106,7 @@ body {
   z-index: -1;
 }
 
-/* النصوص والعناوين فوق اللوجو */
+/* Content above watermark */
 .card-title,
 .price-header,
 .menu-item {
@@ -119,7 +118,7 @@ body {
   margin-bottom: 0;
 }
 
-/* العناوين */
+/* Section titles — English only */
 .card-title {
   display: flex;
   align-items: center;
@@ -141,10 +140,10 @@ body {
   text-transform: uppercase;
 }
 
-/* رأس الجدول (MINI / MEDIUM) */
+/* Price headers */
 .price-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 60px 60px; /* كبرنا عرض الخانات عشان الأرقام الكبيرة */
+  grid-template-columns: minmax(0, 1fr) 60px 60px;
   align-items: center;
   min-height: 15px;
   margin: 0;
@@ -166,10 +165,10 @@ body {
   padding-left: 2px;
 }
 
-/* السطور (اسم المنتج + الأسعار) */
+/* Menu item rows */
 .menu-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 60px 60px; /* كبرنا عرض الخانات */
+  grid-template-columns: minmax(0, 1fr) 60px 60px;
   align-items: center;
   min-height: 32px;
   padding: 5px 8px;
@@ -181,7 +180,7 @@ body {
   letter-spacing: 0;
   line-height: 1.3;
   text-transform: uppercase;
-  background: transparent; 
+  background: transparent;
 }
 
 .menu-item:nth-child(even) {
@@ -192,13 +191,40 @@ body {
   border-bottom: 0;
 }
 
-.menu-item span:first-child {
+/* English product name */
+.menu-item > span:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   min-width: 0;
   padding-right: 5px;
   text-align: left;
+  line-height: 1.4;
 }
 
-/* 👇 هنا التعديل الأساسي للأرقام (كبرنا الخط وخلي اللون أسود) */
+/* Arabic product translation UNDER English */
+.ar-subtitle {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  direction: rtl;
+  text-align: left;
+  font-family: 'Cairo', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  opacity: 0.8;
+  text-transform: none;
+}
+
+/* Never translate section titles */
+.card-title .ar-subtitle {
+  display: none !important;
+}
+
+/* Price numbers */
 .menu-item span:nth-child(2),
 .menu-item span:nth-child(3) {
   justify-self: center;
@@ -207,14 +233,14 @@ body {
   background: transparent;
   border: 0;
   border-radius: 0;
-  color: #000000; /* أسود صريح */
+  color: #000000;
   font-family: 'Cormorant Garamond', 'Playfair Display', serif;
-  font-size: 16px; /* تكبير حجم الخط (كان 12) */
-  font-weight: 800; /* خط عريض جداً */
+  font-size: 16px;
+  font-weight: 800;
   text-align: center;
 }
 
-/* Keep long product names readable */
+/* Long product names */
 .menu-item span:first-child br {
   display: block;
   content: "";
@@ -233,6 +259,23 @@ body {
   letter-spacing: 5px;
   text-align: center;
   text-transform: uppercase;
+}
+
+/* Matcha: one item column + one price column */
+.matcha-section .price-header,
+.matcha-section .menu-item {
+  grid-template-columns: minmax(0, 1fr) 80px;
+}
+
+.matcha-section .price-header span:first-child,
+.matcha-section .menu-item span:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+/* Second page: keep the two-column layout */
+.menu-page:last-of-type > .menu-col:nth-child(3) {
+  display: contents;
 }
 
 /* Tablet */
@@ -266,7 +309,11 @@ body {
 
   .menu-item span:nth-child(2),
   .menu-item span:nth-child(3) {
-    font-size: 15px; /* تصغير بسيط في الموبايل عشان ميزقش */
+    font-size: 15px;
+  }
+
+  .ar-subtitle {
+    font-size: 9px;
   }
 }
 
@@ -309,21 +356,17 @@ body {
     font-size: 16px;
   }
 
+  .ar-subtitle {
+    font-size: 9px;
+  }
+
+  .matcha-section .price-header,
+  .matcha-section .menu-item {
+    grid-template-columns: minmax(0, 1fr) 80px;
+  }
+
   .footer-note {
     margin-right: 5px;
     margin-left: 5px;
   }
-}
-
-
-/* MATCHA uses a simple item + price layout. */
-.matcha-section .price-header,
-.matcha-section .menu-item {
-  grid-template-columns: minmax(0, 1fr) 80px;
-}
-
-.matcha-section .price-header span:first-child,
-.matcha-section .menu-item span:first-child {
-  text-align: center;
-  padding-left: 0;
 }
